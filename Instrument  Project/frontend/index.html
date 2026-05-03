@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects - Electronics E-Commerce</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+  <header class="flipkart-header">
+    <div class="header-top">
+      <div class="header-brand">
+        <a href="#" class="brand"><img src="Images/Logo.png" alt="Logo"></a>
+      </div>
+      <div class="header-location">
+        <span class="location-icon">📍 Location not set</span>
+        <select id="locationSelect" onchange="searchProducts()">
+          <option value="">Select delivery location ></option>
+          <option value="Ariyalur">Ariyalur</option>
+          <option value="Chengalpattu">Chengalpattu</option>
+          <option value="Chennai">Chennai</option>
+          <option value="Coimbatore">Coimbatore</option>
+          <option value="Cuddalore">Cuddalore</option>
+          <option value="Dharmapuri">Dharmapuri</option>
+          <option value="Dindigul">Dindigul</option>
+          <option value="Erode">Erode</option>
+          <option value="Kallakurichi">Kallakurichi</option>
+          <option value="Kanchipuram">Kanchipuram</option>
+          <option value="Kanyakumari">Kanyakumari</option>
+          <option value="Karur">Karur</option>
+          <option value="Krishnagiri">Krishnagiri</option>
+          <option value="Madurai">Madurai</option>
+          <option value="Mayiladuthurai">Mayiladuthurai</option>
+          <option value="Nagapattinam">Nagapattinam</option>
+          <option value="Namakkal">Namakkal</option>
+          <option value="Nilgiris">Nilgiris</option>
+          <option value="Perambalur">Perambalur</option>
+          <option value="Pudukkottai">Pudukkottai</option>
+          <option value="Ramanathapuram">Ramanathapuram</option>
+          <option value="Ranipet">Ranipet</option>
+          <option value="Salem">Salem</option>
+          <option value="Sivagangai">Sivagangai</option>
+          <option value="Tenkasi">Tenkasi</option>
+          <option value="Thanjavur">Thanjavur</option>
+          <option value="Theni">Theni</option>
+          <option value="Thoothukudi">Thoothukudi</option>
+          <option value="Tiruchirappalli">Tiruchirappalli</option>
+          <option value="Tirunelveli">Tirunelveli</option>
+          <option value="Tirupathur">Tirupathur</option>
+          <option value="Tiruppur">Tiruppur</option>
+          <option value="Tiruvallur">Tiruvallur</option>
+          <option value="Tiruvannamalai">Tiruvannamalai</option>
+          <option value="Tiruvarur">Tiruvarur</option>
+          <option value="Vellore">Vellore</option>
+          <option value="Viluppuram">Viluppuram</option>
+          <option value="Virudhunagar">Virudhunagar</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="header-main">
+      <div class="search-container">
+        <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" stroke="#878787" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="text" id="searchInput" placeholder="Search for Products, Brands and More" oninput="searchProducts()">
+      </div>
+      
+      <div class="nav-actions">
+        <span id="userNameDisplay" style="margin-right: 15px; font-weight: 600;"></span>
+        <button class="action-btn" id="loginBtn" onclick="window.location.href='login.html'">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>&nbsp;Account
+        </button>
+        <button class="action-btn" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+        
+
+        
+        <button class="action-btn" onclick="toggleCart()">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>&nbsp;Cart (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  
+
+  </header>
+
+
+
+  <div id="loader" class="loader" style="display: none;"></div>
+  
+  <div class="promo-banners">
+    <div class="banner">
+      <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=600&q=80" alt="TVs">
+      <div class="banner-text" style="color: white;">
+        <h2>43" 4K TVs</h2>
+        <p>From $249</p>
+      </div>
+    </div>
+    <div class="banner">
+      <img src="https://images.unsplash.com/photo-1598327105666-5b89351cb315?auto=format&fit=crop&w=600&q=80" alt="Mobiles">
+      <div class="banner-text" style="color: white;">
+        <h2>New 5G Phones</h2>
+        <p>Launch Offers inside</p>
+      </div>
+    </div>
+    <div class="banner">
+      <img src="https://images.unsplash.com/photo-1612815154858-60aa4c59eae6?auto=format&fit=crop&w=600&q=80" alt="Audio">
+      <div class="banner-text" style="color: white;">
+        <h2>Wireless Audio</h2>
+        <p>Up to 50% Off</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="products-header">
+    <h2>Still looking for these?</h2>
+  </div>
+
+  <div class="products-container" id="productsContainer">
+    <!-- Products will be injected here -->
+  </div>
+
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <span class="cart-close" onclick="toggleCart()">&times;</span>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items here -->
+    </div>
+    <div class="cart-footer">
+      <h3>Total: $<span id="cartTotal">0</span></h3>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Projects</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+  <div class="auth-wrapper">
+    <div class="auth-left"></div>
+    <div class="auth-right">
+      <form class="auth-form" id="registerForm">
+        <h2>Create an Account</h2>
+        <div class="input-group">
+          <input type="text" id="name" placeholder="Name" required>
+        </div>
+        <div class="input-group">
+          <input type="email" id="email" placeholder="Email" required>
+        </div>
+        <div class="input-group">
+          <input type="tel" id="phone" placeholder="Phone" required>
+        </div>
+        <div class="input-group">
+          <input type="password" id="password" placeholder="Password" required>
+        </div>
+        <div class="input-group">
+          <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+        </div>
+        <button type="submit" class="auth-btn">Register</button>
+        <div class="auth-links">
+          <a href="login.html">Already have an account? Login</a>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
